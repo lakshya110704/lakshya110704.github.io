@@ -149,6 +149,7 @@ mark.todo{display:none;background:#fff3b0;color:#5c4a00;padding:1px 6px;border-r
 .bar i{width:11px;height:11px;border-radius:50%;background:#3a3a3c}
 .bar span{margin:0 auto;padding-right:51px;font-size:13px;color:var(--text)}
 .window .video{margin:0;border-radius:0;box-shadow:none}
+.window img{display:block;width:100%;height:auto}
 .js .window{--p:0;transform-origin:50% 100%;opacity:calc(.6 + .4*var(--p));transform:perspective(1400px) rotateX(calc((1 - var(--p))*9deg)) translateY(calc((1 - var(--p))*40px)) scale(calc(.92 + .08*var(--p)))}
 
 .apexscene{border-top:1px solid var(--line);padding:48px 0}
@@ -254,3 +255,5 @@ mark.todo{display:none;background:#fff3b0;color:#5c4a00;padding:1px 6px;border-r
 .about h3:first-child{margin-top:0}
 @media(min-width:760px){.about{grid-template-columns:1.2fr 1fr;column-gap:64px}}
 @media(min-width:1000px){.hero .btn{margin-right:8px}}
+@media(max-width:420px){.nav{padding-left:16px;padding-right:16px}.nav nav{gap:4px}.nav nav a{font-size:14px}}
+@media(max-width:359px){.brand{font-size:0}}
