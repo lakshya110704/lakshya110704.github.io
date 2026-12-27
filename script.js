@@ -1,3 +1,27 @@
+// Pelican: on computers Play runs the game inside its card; phones follow the link to the full page.
+(() => {
+  const btn = document.getElementById('pelican-play');
+  if (!btn) return;
+  btn.addEventListener('click', e => {
+    if (!matchMedia('(hover:hover) and (pointer:fine) and (min-width:760px)').matches || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const win = btn.closest('.project').querySelector('.window'), video = win.querySelector('video');
+    e.preventDefault();
+    if (video) {
+      const game = document.createElement('iframe');
+      game.src = btn.href; game.title = 'Pelican by bicycle, playable'; game.allow = 'autoplay';
+      game.onload = () => game.focus();
+      video.replaceWith(game); win.classList.add('playing');
+      // pause the ride when it is scrolled away (same origin on the live site)
+      if ('IntersectionObserver' in window) new IntersectionObserver(([v]) => {
+        const doc = game.contentDocument, pause = doc && doc.getElementById('pause');
+        if (!v.isIntersecting && pause && /play|ride/.test(doc.body.dataset.mode) && pause.textContent === 'Pause') pause.click();
+      }, { threshold: .2 }).observe(game);
+    }
+    win.scrollIntoView({ block: 'center' });
+    win.querySelector('iframe').focus();
+  });
+})();
+
 // Scroll-driven motion. Without JS, IntersectionObserver or with reduced motion, the page shows statically.
 (() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -56,6 +80,11 @@
     if (on) setTimeout(() => { f._m = true; }, 3500);
   }), { threshold: .6 });
   $('.video,.phone-screen').forEach(v => vio.observe(v));
+  // our own clips: same rule, play in view and pause out of it
+  const own = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+  }), { threshold: .6 });
+  $('.window>video').forEach(v => own.observe(v));
 
   // doodles: eyes follow the cursor, head leans, and a small copy sits on whichever side has free space
   const hasHover = matchMedia('(hover:hover)').matches;
